@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Take the RADAR Assessment | L4 Learning Solutions</title>
+  <meta name="description" content="The Legendary Leader RADAR Assessment: rate yourself across the nine vectors of the Legendary Leader Flight Plan.">
+  <meta name="theme-color" content="#200444">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preload" href="fonts/Poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=58bbeba6">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="sv-body">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="sv-header">
+    <div class="wrap sv-header-inner">
+      <a class="brand" href="index.html" aria-label="L4 Learning Solutions, home">
+        <img src="img/l4-logo-horizontal.webp" width="1177" height="264" alt="L4 Learning Solutions">
+      </a>
+      <p class="sv-title">The Legendary Leader RADAR Assessment™</p>
+      <a class="sv-exit" href="radar-assessment.html">Exit</a>
+    </div>
+    <div class="sv-progress" aria-hidden="true"><span data-bar></span></div>
+  </header>
+
+  <main id="main" class="sv-main" data-survey>
+    <h1 class="sr-only">The Legendary Leader RADAR Assessment™</h1>
+    <div class="wrap sv-grid">
+
+      <div class="sv-stage">
+        <form class="sv-q" data-q novalidate>
+          <p class="sv-count" data-count aria-live="polite">Question 1 of 9</p>
+          <fieldset class="sv-fieldset">
+            <legend class="sv-legend" tabindex="-1" data-legend>
+              <span class="sv-vector"><img data-q-icon src="img/flight-plan/icon-2.webp" width="150" height="150" alt=""><span data-q-vector>Liberation</span></span>
+              <span class="sv-statement" data-q-text>I support calculated risk-taking and treat failures as opportunities for growth.</span>
+            </legend>
+            <div class="sv-options">
+            <label class="sv-opt"><input type="radio" name="answer" value="10"><span class="sv-key" aria-hidden="true">1</span><span class="sv-opt-text">An area of significant strength / Known as a role model</span></label>
+            <label class="sv-opt"><input type="radio" name="answer" value="8"><span class="sv-key" aria-hidden="true">2</span><span class="sv-opt-text">Area of strength</span></label>
+            <label class="sv-opt"><input type="radio" name="answer" value="5"><span class="sv-key" aria-hidden="true">3</span><span class="sv-opt-text">Meets expectations</span></label>
+            <label class="sv-opt"><input type="radio" name="answer" value="3"><span class="sv-key" aria-hidden="true">4</span><span class="sv-opt-text">Area for development</span></label>
+            <label class="sv-opt"><input type="radio" name="answer" value="1"><span class="sv-key" aria-hidden="true">5</span><span class="sv-opt-text">Area for significant improvement</span></label>
+            </div>
+          </fieldset>
+          <div class="sv-nav">
+            <button type="button" class="btn btn-quiet" data-back>Back</button>
+            <button type="submit" class="btn" data-next disabled>Next</button>
+          </div>
+          <p class="sv-hint">Tip: press 1 to 5 to answer.</p>
+          <p class="sv-preview draft">Preview: one statement for each of the nine vectors. The full assessment has 45.</p>
+        </form>
+
+        <div class="sv-results" data-results hidden>
+          <p class="eyebrow">Your Legendary Leader RADAR™</p>
+          <h2 class="sv-score" tabindex="-1" data-score-title>You scored <span data-overall>0</span>% overall</h2>
+          <div class="sv-lists">
+            <div>
+              <h3>Your strengths</h3>
+              <ul class="sv-list" data-strengths></ul>
+            </div>
+            <div>
+              <h3>Your development areas</h3>
+              <ul class="sv-list" data-develop></ul>
+            </div>
+          </div>
+
+          <form class="form-card sv-report" data-report novalidate aria-labelledby="report-title">
+            <div class="form-fields">
+              <h3 class="form-title" id="report-title">Enter your details to view your complete results</h3>
+              <div class="field-row">
+                <div class="field"><label for="r-first">First name</label><input id="r-first" name="first" autocomplete="given-name" required></div>
+                <div class="field"><label for="r-last">Last name</label><input id="r-last" name="last" autocomplete="family-name" required></div>
+              </div>
+              <div class="field-row">
+                <div class="field"><label for="r-email">Email</label><input id="r-email" name="email" type="email" autocomplete="email" required></div>
+                <div class="field"><label for="r-mobile">Mobile (optional)</label><input id="r-mobile" name="mobile" type="tel" autocomplete="tel"></div>
+              </div>
+              <button class="btn btn-lg" type="submit">View my full report</button>
+            </div>
+            <div class="form-done" role="status" tabindex="-1">
+              <h3>Thank you</h3>
+              <p>Thank you for completing the Legendary Leader RADAR Assessment™ self-assessment survey. The report has been emailed to the email address you provided.</p>
+              <p class="draft">This mockup isn’t connected yet, so no email is sent.</p>
+            </div>
+          </form>
+
+          <div class="sv-after">
+            <div>
+              <h3 class="draft">Talk to Michael about your results</h3>
+            </div>
+            <div class="sv-after-actions">
+              <a class="btn btn-primary btn-lg" href="https://zcal.co/l4learningsolutions">Schedule a call</a>
+              <button type="button" class="btn btn-quiet btn-lg" data-restart>Retake the assessment</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="sv-side" aria-hidden="true">
+        <div class="radar-panel is-light sv-radar" data-sv-radar>
+          <svg class="rd-svg" viewBox="0 0 600 600" focusable="false">
+            <polygon class="rd-ring" points="300.0,250.0 332.1,261.7 349.2,291.3 343.3,325.0 317.1,347.0 282.9,347.0 256.7,325.0 250.8,291.3 267.9,261.7"/>
+            <polygon class="rd-ring" points="300.0,200.0 364.3,223.4 398.5,282.6 386.6,350.0 334.2,394.0 265.8,394.0 213.4,350.0 201.5,282.6 235.7,223.4"/>
+            <polygon class="rd-ring" points="300.0,150.0 396.4,185.1 447.7,274.0 429.9,375.0 351.3,441.0 248.7,441.0 170.1,375.0 152.3,274.0 203.6,185.1"/>
+            <polygon class="rd-ring" points="300.0,100.0 428.6,146.8 497.0,265.3 473.2,400.0 368.4,487.9 231.6,487.9 126.8,400.0 103.0,265.3 171.4,146.8"/>
+            <line class="rd-spoke" x1="300" y1="300" x2="300.0" y2="100.0"/>
+            <line class="rd-spoke" x1="300" y1="300" x2="428.6" y2="146.8"/>
+            <line class="rd-spoke" x1="300" y1="300" x2="497.0" y2="265.3"/>
+            <line class="rd-spoke" x1="300" y1="300" x2="473.2" y2="400.0"/>
+            <line class="rd-spoke" x1="300" y1="300" x2="368.4" y2="487.9"/>
+            <line class="rd-spoke" x1="300" y1="300" x2="231.6" y2="487.9"/>
+            <line class="rd-spoke" x1="300" y1="300" x2="126.8" y2="400.0"/>
+            <line class="rd-spoke" x1="300" y1="300" x2="103.0" y2="265.3"/>
+            <line class="rd-spoke" x1="300" y1="300" x2="171.4" y2="146.8"/>
+            <g class="sv-pointer" data-pointer><line x1="300" y1="300" x2="300" y2="100"/><circle cx="300" cy="100" r="6"/></g>
+            <polygon class="rd-shape sv-shape" pathLength="1" points="300,300 300,300 300,300 300,300 300,300 300,300 300,300 300,300 300,300" data-shape/>
+            <g data-blips></g>
+            <text class="rd-letter" data-letter="0" x="300.0" y="78.0">L</text>
+            <text class="rd-letter" data-letter="1" x="442.7" y="129.9">E</text>
+            <text class="rd-letter" data-letter="2" x="518.6" y="261.5">G</text>
+            <text class="rd-letter" data-letter="3" x="492.3" y="411.0">E</text>
+            <text class="rd-letter" data-letter="4" x="375.9" y="508.6">N</text>
+            <text class="rd-letter" data-letter="5" x="224.1" y="508.6">D</text>
+            <text class="rd-letter" data-letter="6" x="107.7" y="411.0">A</text>
+            <text class="rd-letter" data-letter="7" x="81.4" y="261.5">R</text>
+            <text class="rd-letter" data-letter="8" x="157.3" y="129.9">Y</text>
+            <circle class="rd-core" cx="300" cy="300" r="5"/>
+          </svg>
+          <ul class="rd-icons">
+          <li data-icon="0" style="--x:50.000%;--y:6.333%"><img src="img/flight-plan/icon-2.webp" width="150" height="150" alt=""></li>
+          <li data-icon="1" style="--x:78.068%;--y:16.549%"><img src="img/flight-plan/icon-3.webp" width="150" height="150" alt=""></li>
+          <li data-icon="2" style="--x:93.003%;--y:42.417%"><img src="img/flight-plan/icon-4.webp" width="150" height="150" alt=""></li>
+          <li data-icon="3" style="--x:87.816%;--y:71.833%"><img src="img/flight-plan/icon-5.webp" width="150" height="150" alt=""></li>
+          <li data-icon="4" style="--x:64.935%;--y:91.033%"><img src="img/flight-plan/icon-6.webp" width="150" height="150" alt=""></li>
+          <li data-icon="5" style="--x:35.065%;--y:91.033%"><img src="img/flight-plan/icon-7.webp" width="150" height="150" alt=""></li>
+          <li data-icon="6" style="--x:12.184%;--y:71.833%"><img src="img/flight-plan/icon-8.webp" width="150" height="150" alt=""></li>
+          <li data-icon="7" style="--x:6.997%;--y:42.417%"><img src="img/flight-plan/icon-9.webp" width="150" height="150" alt=""></li>
+          <li data-icon="8" style="--x:21.932%;--y:16.549%"><img src="img/flight-plan/icon-1.webp" width="150" height="150" alt=""></li>
+          </ul>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <footer class="sv-footer">
+    <div class="wrap sv-footer-inner">
+      <p>© 2026 L4 Learning Solutions, LLC.</p>
+      <button type="button" class="draft-toggle" data-draft-toggle aria-pressed="false">Show draft lines</button>
+    </div>
+  </footer>
+
+  <script type="application/json" id="survey-data">{"vectors": [{"k": "L", "name": "Liberation", "desc": "Creates the conditions for innovation, openness, and risk-taking.", "icon": "img/flight-plan/icon-2.webp"}, {"k": "E", "name": "Expectations", "desc": "Clarifies goals, roles, and responsibilities to drive alignment and results.", "icon": "img/flight-plan/icon-3.webp"}, {"k": "G", "name": "Growth", "desc": "Drives continuous learning, capability-building, and development.", "icon": "img/flight-plan/icon-4.webp"}, {"k": "E", "name": "Empathy", "desc": "Understands perspectives, emotions, and needs to build trust and connection.", "icon": "img/flight-plan/icon-5.webp"}, {"k": "N", "name": "Negotiation", "desc": "Navigates differences to reach shared agreements and progress.", "icon": "img/flight-plan/icon-6.webp"}, {"k": "D", "name": "Decision Making", "desc": "Acts decisively, using data, input, and judgment to lead with confidence.", "icon": "img/flight-plan/icon-7.webp"}, {"k": "A", "name": "Adaptability", "desc": "Responds flexibly to change, uncertainty, and evolving priorities.", "icon": "img/flight-plan/icon-8.webp"}, {"k": "R", "name": "Resilience", "desc": "Recovers quickly from setbacks and keeps teams focused forward.", "icon": "img/flight-plan/icon-9.webp"}, {"k": "Y", "name": "Yielding", "desc": "Steps back to let others lead, solve, and own outcomes.", "icon": "img/flight-plan/icon-1.webp"}], "scale": [{"score": 10, "label": "An area of significant strength / Known as a role model"}, {"score": 8, "label": "Area of strength"}, {"score": 5, "label": "Meets expectations"}, {"score": 3, "label": "Area for development"}, {"score": 1, "label": "Area for significant improvement"}], "questions": [{"v": 0, "text": "I support calculated risk-taking and treat failures as opportunities for growth.", "draft": false}, {"v": 1, "text": "I clarify goals, roles, and responsibilities to drive alignment and results.", "draft": true}, {"v": 2, "text": "I drive continuous learning, capability-building, and development.", "draft": true}, {"v": 3, "text": "I understand perspectives, emotions, and needs to build trust and connection.", "draft": true}, {"v": 4, "text": "I navigate differences to reach shared agreements and progress.", "draft": true}, {"v": 5, "text": "I act decisively, using data, input, and judgment to lead with confidence.", "draft": true}, {"v": 6, "text": "I respond flexibly to change, uncertainty, and evolving priorities.", "draft": true}, {"v": 7, "text": "I recover quickly from setbacks and keep teams focused forward.", "draft": true}, {"v": 8, "text": "I step back to let others lead, solve, and own outcomes.", "draft": true}]}</script>
+  <script src="survey.js?v=ebb0a8a1" defer></script>
+</body>
+</html>
