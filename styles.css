@@ -310,7 +310,12 @@ blockquote, figure { margin: 0; }
 .fp-hub-t1 { font: 700 50px "Poppins", sans-serif; letter-spacing: 3px; fill: #fff; }
 .fp-hub-t2 { font: 400 50px "Poppins", sans-serif; letter-spacing: 1px; fill: rgba(255, 255, 255, .92); }
 .fp-orbit-ring { fill: none; stroke: rgba(255, 187, 220, .28); stroke-width: 2; stroke-dasharray: 1 12; stroke-linecap: round; }
-.fp-orbit-spin { transform-box: view-box; transform-origin: 500px 500px; }
+.fp-orbit-spin, .fp-plane { transform-box: view-box; transform-origin: 500px 500px; }
+/* the pointer is an airplane: it flies the dotted route, and turns round when you scroll back up */
+.fp-plane { transition: transform .7s var(--ease); }
+.fp.is-returning .fp-plane { transform: scaleX(-1); }
+.fp-jet { fill: #fff; stroke: #fff; stroke-width: 2.5; stroke-linejoin: round; }
+.fp-trail { fill: none; stroke: url(#fp-trail); stroke-width: 3.5; stroke-linecap: round; }
 
 /* Build sequence (only when JS runs; without JS the wheel is simply there) */
 .js .fp-hub { opacity: 0; transform: scale(.86); transition: opacity 1.1s var(--ease), transform 1.4s var(--ease); }
@@ -1108,25 +1113,139 @@ fieldset legend { margin-bottom: 10px; padding: 0; }
 .is-light .sv-pointer line { stroke: var(--plum); }
 .is-light .sv-pointer circle { fill: var(--raspberry); }
 
-/* ---------- Home hero: Michael's speaking b-roll behind the headline ---------- */
-.hero.hero-film { padding-top: 0; }
-.film { position: relative; isolation: isolate; display: flex; align-items: center; min-height: min(86svh, 820px); overflow: hidden; background: var(--midnight); color: var(--on-dark-soft); }
-.film-media { position: absolute; inset: 0; z-index: -1; }
-.film-video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; }
-/* one solid midnight overlay so the text reads on every shot */
-.film-media::after { content: ""; position: absolute; inset: 0; background: rgba(32, 4, 68, .78); }
-.film-inner { position: relative; padding-block: clamp(72px, 9vw, 128px) clamp(80px, 9vw, 128px); }
-.hero-film .hero-copy { max-width: 760px; }
-.hero-film h1 { max-width: 22ch; margin-bottom: 24px; color: #fff; font-size: clamp(2.3rem, 1.45rem + 2.4vw, 3.4rem); line-height: 1.08; }
-.hero-film .hero-actions { margin-bottom: 0; }
-.hero-film .hero-sub { max-width: 54ch; margin-bottom: 36px; color: rgba(255, 255, 255, .86); }
+/* ---------- Home hero: Michael on a midnight stage, the opening, and the reel that grows ---------- */
+.hero.hero-open { padding-top: 0; --hdr: 77px; --view: calc(100svh - var(--hdr)); --px: 67vw; --wy: 43%; }
+/* moving sections must not be used to restore the scroll position after a refresh */
+.open-track, .fp { overflow-anchor: none; }
+.open-pin { position: relative; overflow: clip; background: var(--white); }
+.open-stage { position: relative; min-height: var(--view); display: flex; align-items: center; overflow: clip; color: var(--on-dark-soft);
+  background: var(--midnight); }
+/* an airplane wing over a sunset, under one even midnight tint */
+.open-sky { position: absolute; inset: 0; }
+.open-sky video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.open-sky::after { content: ""; position: absolute; inset: 0; background: rgba(32, 4, 68, .68); }
+.open-inner { position: relative; padding-block: 56px 72px; }
+.hero-open .hero-copy { max-width: 620px; }
+.hero-open h1 { max-width: 17ch; margin-bottom: 24px; color: #fff; font-size: clamp(2.3rem, 1.3rem + 2.5vw, 3.7rem); line-height: 1.06; }
+.hero-open .hero-sub { max-width: min(46ch, 40vw); margin-bottom: 34px; color: rgba(255, 255, 255, .86); }
+.hero-open .hero-actions { margin-bottom: 0; }
+.open-figure { position: absolute; left: var(--px); bottom: 0; height: min(96%, 68vw); aspect-ratio: 1300 / 1786; }
+.open-figure img { display: block; width: 100%; height: 100%; max-width: none; transform-origin: 50% 30%; transform: translate3d(-43%, 0, 0) scale(calc(1 + .05 * var(--drift, 0))); }
+.open-name { display: none; }
 .btn-ghost { --bg: transparent; --fg: #fff; border-color: rgba(255, 255, 255, .42); }
 .btn-ghost:hover { --bg: rgba(255, 255, 255, .08); border-color: #fff; }
-@media (max-width: 700px) {
-  .film { display: block; min-height: 0; }
-  .film-media { position: relative; inset: auto; z-index: 0; aspect-ratio: 4 / 3; }
-  .film-video { object-position: 62% 30%; }
-  .film-inner { padding-block: 36px 56px; }
+
+.reel { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: var(--midnight); border-radius: var(--r-m); }
+.reel-run { background: var(--midnight); }
+.film-video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; }
+.reel-full { position: absolute; left: clamp(16px, 4vw, 56px); bottom: clamp(16px, 4vw, 52px); }
+.reel-slot { display: none; }
+
+/* tall tablets: a shorter stage, with the reel below it as on phones */
+@media (min-width: 981px) and (max-aspect-ratio: 1/1) { .hero.hero-open { --view: 78vw; } }
+@media (min-width: 981px) and (min-height: 560px) and (min-aspect-ratio: 1/1) and (prefers-reduced-motion: no-preference) {
+  .js .open-track { height: calc(var(--view) + 115svh); }
+  .js .open-pin { position: sticky; top: var(--hdr); height: var(--view); }
+  .js .open-stage { height: var(--view); }
+  .js .reel-run { position: absolute; inset: 0; background: none; pointer-events: none; }
+  .js .reel { width: 100%; height: 100%; aspect-ratio: auto; transform-origin: 0 0; will-change: transform; opacity: 0; }
+  .js .reel.is-set { opacity: 1; }
+  .js .reel-full { visibility: hidden; opacity: 0; }
+  .js .reel-full .btn { pointer-events: auto; }
+  .js .reel-full { left: max(var(--gutter), calc((100vw - var(--wrap)) / 2)); }
+  .js .reel-slot { display: block; position: absolute; z-index: 2; right: max(var(--gutter), calc((100% - var(--wrap)) / 2)); bottom: 44px; width: clamp(220px, 20vw, 320px); padding: 0; border: 0; border-radius: 18px; background: none; color: #fff; cursor: pointer; }
+  .js .reel-slot:focus-visible { outline: 3px solid var(--pink); outline-offset: 5px; }
+}
+.reel-tag { position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 10px; border-radius: var(--r-pill); background: rgba(32, 4, 68, .82); font: 500 .8125rem/1.3 "Poppins", sans-serif; }
+.reel-tag svg { width: 10px; height: 10px; }
+
+.reel-dialog { width: min(1180px, 100vw - 32px, (100svh - 120px) * 16 / 9); max-width: none; max-height: none; padding: 0; border: 0; overflow: visible; background: none; color: #fff; }
+.reel-dialog::backdrop { background: rgba(20, 2, 44, .9); }
+.reel-dialog[open] { animation: enter .5s var(--ease) both; }
+.reel-dialog-frame { aspect-ratio: 16 / 9; border-radius: var(--r-m); overflow: hidden; background: #000; }
+.reel-dialog-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.reel-dialog-x { position: absolute; right: 0; top: -56px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .14); color: #fff; cursor: pointer; transition: background-color .25s; }
+.reel-dialog-x:hover { background: rgba(255, 255, 255, .26); }
+.reel-dialog-x svg { width: 16px; height: 16px; }
+
+/* the opening: 2.3s. The doors and the two words share one curve, so the edges seem to push the name apart */
+.intro .open-stage { --o: calc(var(--view) * .10); --u: calc(100% - var(--view) * .76); animation: open-doors 2.3s both; }
+@keyframes open-doors {
+  0%, 22% { clip-path: inset(var(--o) 50vw var(--u) 50vw round 0px); animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
+  50%, 60% { clip-path: inset(var(--o) 38.5vw var(--u) 38.5vw round 18px); animation-timing-function: cubic-bezier(.7, 0, .16, 1); }
+  100% { clip-path: inset(0px 0vw 0px 0vw round 0px); }
+}
+.intro .open-figure { animation: open-figure 2.3s both; }
+@keyframes open-figure {
+  0%, 22% { transform: translate3d(calc(50vw - var(--px)), 9%, 0) scale(1.08); animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
+  50%, 60% { transform: translate3d(calc(50vw - var(--px)), 7%, 0) scale(1.02); animation-timing-function: cubic-bezier(.7, 0, .16, 1); }
+  100% { transform: none; }
+}
+.intro .open-name { display: block; position: absolute; z-index: 3; left: 0; right: 0; top: 0; height: calc(var(--view) * .86); margin: 0; pointer-events: none; color: var(--deep); font-weight: 600; font-size: clamp(2.2rem, 5.2vw, 5.4rem); line-height: 1.15; letter-spacing: -.035em; }
+.open-name span { position: absolute; top: 50%; overflow: hidden; margin-top: -.575em; padding-inline: .13em; }
+.open-name b { display: block; font-weight: inherit; animation: name-rise .7s var(--ease) both; }
+.open-name .n-b b { animation-delay: .07s; }
+.open-name .n-a { right: 50%; animation: part-a 2.3s both; }
+.open-name .n-b { left: 50%; animation: part-b 2.3s both; }
+@keyframes name-rise { from { transform: translateY(105%); } }
+@keyframes word-rise { from { transform: translateY(130%); } }
+@keyframes part-a {
+  0%, 22% { transform: none; animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
+  50%, 60% { transform: translate3d(-12.5vw, 0, 0); animation-timing-function: cubic-bezier(.7, 0, .16, 1); }
+  100% { transform: translate3d(-51vw, 0, 0); }
+}
+@keyframes part-b {
+  0%, 22% { transform: none; animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
+  50%, 60% { transform: translate3d(12.5vw, 0, 0); animation-timing-function: cubic-bezier(.7, 0, .16, 1); }
+  100% { transform: translate3d(51vw, 0, 0); }
+}
+.intro .site-header { animation: just-fade .6s ease 1.75s both; }
+.intro .hero-open .hero-copy [data-enter] { animation-delay: calc(var(--d, 0ms) + 1.75s); }
+.intro .hero-open h1[data-enter] { opacity: 1; transform: none; animation: none; }
+.hero-open h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
+.hero-open h1 .w > span { display: inline-block; animation: word-rise 1s var(--ease) calc(1.7s + var(--l, 0) * 90ms) both; }
+.intro .reel-run, .intro .reel-slot { animation: just-fade .7s ease 2.2s both; }
+@keyframes just-fade { from { opacity: 0; } }
+.intro-done .open-name { display: none; }
+.intro-done .open-stage, .intro-done .open-figure { animation: none; }
+
+@media (max-width: 980px) {
+  .hero.hero-open { --hdr: 67px; --px: 50vw; }
+  .open-stage { flex-direction: column; justify-content: flex-end; align-items: stretch; }
+  .open-sky { bottom: auto; height: min(150vw, 92svh); -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+  .open-figure { bottom: auto; top: 14px; height: min(94vw, 54svh); }
+  .open-figure img { -webkit-mask-image: linear-gradient(#000 46%, transparent 78%); mask-image: linear-gradient(#000 46%, transparent 78%); }
+  .open-inner { padding-block: min(66vw, 38svh) 44px; }
+  .hero-open .hero-copy, .hero-open h1, .hero-open .hero-sub { max-width: 560px; }
+  .reel-run { padding-bottom: 0; }
+    /* on a narrow screen the name opens like a book lying flat: one word up, one word down */
+  .intro .open-name { height: var(--view); font-size: clamp(2.6rem, 13vw, 5rem); text-align: center; }
+  .open-name .n-a, .open-name .n-b { left: 0; right: 0; margin: 0; }
+  .open-name .n-a { top: auto; bottom: 50%; animation-name: part-up; }
+  .open-name .n-b { top: 50%; animation-name: part-down; }
+  .intro .open-stage { animation-name: open-doors-v; }
+  .intro .open-figure { animation-name: open-figure-v; }
+}
+@keyframes open-doors-v {
+  0%, 22% { clip-path: inset(calc(var(--view) * .5) 14vw calc(100% - var(--view) * .5) 14vw round 0px); animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
+  50%, 60% { clip-path: inset(calc(var(--view) * .24) 14vw calc(100% - var(--view) * .67) 14vw round 18px); animation-timing-function: cubic-bezier(.7, 0, .16, 1); }
+  100% { clip-path: inset(0px 0vw 0px 0vw round 0px); }
+}
+/* his face sits inside the window while it is open, then settles at the top */
+@keyframes open-figure-v {
+  0%, 22% { transform: translate3d(0, calc(var(--view) * .25), 0) scale(1.08); animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
+  50%, 60% { transform: translate3d(0, calc(var(--view) * .23), 0) scale(1.02); animation-timing-function: cubic-bezier(.7, 0, .16, 1); }
+  100% { transform: none; }
+}
+@keyframes part-up {
+  0%, 22% { transform: none; animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
+  50%, 60% { transform: translate3d(0, calc(var(--view) * -.26), 0); animation-timing-function: cubic-bezier(.7, 0, .16, 1); }
+  100% { transform: translate3d(0, calc(var(--view) * -.52), 0) translateY(-100%); }
+}
+@keyframes part-down {
+  0%, 22% { transform: none; animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
+  50%, 60% { transform: translate3d(0, calc(var(--view) * .17), 0); animation-timing-function: cubic-bezier(.7, 0, .16, 1); }
+  100% { transform: translate3d(0, calc(var(--view) * .78), 0) translateY(100%); }
 }
 
 /* ---------- Ribbon: the same line on every page, drawn by the scroll wheel ---------- */
@@ -1155,7 +1274,7 @@ fieldset legend { margin-bottom: 10px; padding: 0; }
   .js .marquee .marquee-track { animation: none !important; flex-wrap: wrap; justify-content: center; width: auto; row-gap: 28px; }
   .marquee { -webkit-mask-image: none; mask-image: none; }
   .marquee-track li[aria-hidden="true"] { display: none; }
-  .fp.is-ready .fp-orbit-spin { animation: none; }
+  .fp.is-ready .fp-orbit-spin { animation: none; transform: rotate(var(--fp-angle, 40deg)); }
   .b-glow { animation: none; opacity: .55; }
   .rd-sweep { display: none; }
   .radar-panel .rd-icons li, .radar-panel .rd-letter, .radar-panel .rd-blip { animation: none !important; opacity: 1; }

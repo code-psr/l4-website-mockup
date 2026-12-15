@@ -11,10 +11,27 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/Poppins-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/Poppins-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="video/hero-broll-poster-1280.webp" as="image" type="image/webp" media="(min-width: 701px)">
-  <link rel="preload" href="video/hero-broll-poster-640.webp" as="image" type="image/webp" media="(max-width: 700px)">
-  <link rel="stylesheet" href="styles.css?v=58bbeba6">
-  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preload" href="img/michael-standing-800.webp" as="image" type="image/webp" imagesrcset="img/michael-standing-800.webp 800w, img/michael-standing-1300.webp 1300w" imagesizes="(max-width: 700px) 82vw, 600px">
+  <link rel="stylesheet" href="styles.css?v=30679963">
+  <script>
+    /* the opening plays when someone arrives, or refreshes at the top of the page.
+       Coming back from another page, or refreshing further down, keeps your place and skips it */
+    (function (d, n, r) {
+      d.classList.add('js');
+      var t = n && n.type, inside = r && r.indexOf(location.origin) === 0, y = 0;
+      try { y = +sessionStorage.getItem('home-y') || 0; } catch (e) {}
+      var fresh = t === 'reload' ? y < 200 : t !== 'back_forward' && !inside;
+      if (fresh && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('intro');
+      if (t === 'reload' || t === 'back_forward') {
+        history.scrollRestoration = 'manual';
+        if (!fresh) addEventListener('DOMContentLoaded', function () { scrollTo({ top: y, behavior: 'instant' }); });
+      }
+      addEventListener('pagehide', function () {
+        history.scrollRestoration = 'auto';
+        try { sessionStorage.setItem('home-y', scrollY); } catch (e) {}
+      });
+    })(document.documentElement, performance.getEntriesByType('navigation')[0], document.referrer);
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -77,12 +94,15 @@
   <main id="main">
 
     <!-- HERO -->
-    <section class="hero hero-film" id="top" aria-labelledby="hero-title">
-      <div class="film">
-        <div class="film-media" aria-hidden="true">
-          <video class="film-video" muted playsinline loop preload="none" poster="video/hero-broll-poster-1280.webp" data-film data-src-sm="video/hero-broll-640.mp4" data-src-lg="video/hero-broll-1280.mp4" data-poster-sm="video/hero-broll-poster-640.webp"></video>
-        </div>
-        <div class="wrap film-inner">
+    <section class="hero hero-open" id="top" aria-labelledby="hero-title" data-open>
+      <div class="open-track">
+        <div class="open-pin">
+          <div class="open-stage dark" data-stage>
+            <div class="open-sky" aria-hidden="true"><video muted playsinline loop preload="none" poster="video/sky-wing-poster-1920.webp" data-film="sky" data-src-sm="video/sky-wing-720.mp4" data-src-lg="video/sky-wing-1920.mp4" data-poster-sm="video/sky-wing-poster-720.webp"></video></div>
+            <div class="open-figure">
+              <img src="img/michael-standing-1300.webp" srcset="img/michael-standing-800.webp 800w, img/michael-standing-1300.webp 1300w" sizes="(max-width: 700px) 82vw, 600px" width="1300" height="1786" alt="Michael Krumpak smiling, one hand on the lapel of his navy jacket" fetchpriority="high">
+            </div>
+            <div class="wrap open-inner">
           <div class="hero-copy">
             <p class="eyebrow eyebrow-dark" data-enter style="--d:80ms">Michael Krumpak · Founder &amp; CEO</p>
             <h1 id="hero-title" class="draft" data-enter style="--d:160ms">Executive coaching and leadership development for senior teams</h1>
@@ -92,6 +112,18 @@
               <a class="btn btn-ghost btn-lg" href="#book">See the book</a>
             </div>
           </div>
+            </div>
+          </div>
+          <p class="open-name" aria-hidden="true"><span class="n-a"><b>Michael</b></span><span class="n-b"><b>Krumpak</b></span></p>
+          <div class="reel-run dark">
+            <div class="reel" data-reel>
+              <video class="film-video" muted playsinline loop preload="none" poster="video/hero-broll-poster-1280.webp" data-film="reel" data-src-sm="video/hero-broll-640.mp4" data-src-lg="video/hero-broll-1280.mp4" data-poster-sm="video/hero-broll-poster-640.webp"></video>
+              <div class="reel-full">
+                <button class="btn btn-light btn-lg" type="button" data-reel-open>Watch the speaker reel</button>
+              </div>
+            </div>
+          </div>
+          <button class="reel-slot" type="button" data-slot data-reel-open aria-label="Watch the speaker reel"><span class="reel-tag"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>Speaker reel</span></button>
         </div>
       </div>
 
@@ -189,11 +221,11 @@
           <radialGradient id="fp-g8" gradientUnits="userSpaceOnUse" cx="500" cy="500" r="457"><stop offset="0.56" stop-color="#A96AAE"/><stop offset="1" stop-color="#7A4290"/></radialGradient>
           <radialGradient id="fp-hub" cx="0.32" cy="0.25" r="0.95"><stop offset="0" stop-color="#B2539E"/><stop offset="0.48" stop-color="#7C1C64"/><stop offset="1" stop-color="#E879B4"/></radialGradient>
           <linearGradient id="fp-sheen-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient>
-          <radialGradient id="fp-dot" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE3F1"/><stop offset=".35" stop-color="#FFBBDC" stop-opacity=".9"/><stop offset="1" stop-color="#FFBBDC" stop-opacity="0"/></radialGradient>
+          <linearGradient id="fp-trail" gradientUnits="userSpaceOnUse" x1="464" y1="0" x2="276" y2="0"><stop offset="0" stop-color="#FFE3F1" stop-opacity=".85"/><stop offset="1" stop-color="#FFBBDC" stop-opacity="0"/></linearGradient>
         </defs>
         <g class="fp-orbit" aria-hidden="true">
           <circle class="fp-orbit-ring" cx="500" cy="500" r="512"/>
-          <g class="fp-orbit-spin"><circle cx="500" cy="-12" r="22" fill="url(#fp-dot)"/><circle cx="500" cy="-12" r="5" fill="#FFE3F1"/></g>
+          <g class="fp-orbit-spin"><g class="fp-plane"><path class="fp-trail" d="M464.3 -10.8 A512 512 0 0 0 275.6 39.8"/><path class="fp-jet" transform="translate(500 -12)" d="M36 0C36-3 31-4.6 26-4.6H10L-8-30H-14.5L-5.5-4.6L-20-4L-27-12H-32L-28 0L-32 12H-27L-20 4L-5.5 4.6L-14.5 30H-8L10 4.6H26C31 4.6 36 3 36 0Z"/></g></g>
         </g>
         <g class="fp-segs">
           <g class="fp-seg" data-step="8" style="--ux:0.0000;--uy:-1.0000;--i:8" tabindex="0" role="button" aria-label="Yielding: Steps back to let others lead, solve, and own outcomes." aria-pressed="false">
@@ -466,6 +498,12 @@
     </div>
   </footer>
 
-  <script src="script.js?v=2c69739c" defer></script>
+  <dialog class="reel-dialog" data-reel-dialog aria-label="Speaker reel">
+    <button class="reel-dialog-x" type="button" data-close aria-label="Close the speaker reel"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <div class="reel-dialog-frame"></div>
+  </dialog>
+
+  <script src="script.js?v=6909beac" defer></script>
+  <script src="hero.js?v=988444f2" defer></script>
 </body>
 </html>

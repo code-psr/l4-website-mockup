@@ -175,7 +175,7 @@
         outName.textContent = STAGES[step].name;
         outDesc.textContent = STAGES[step].desc;
       };
-      if (reduce) { write(); return; }
+      if (reduce) { fp.style.setProperty('--fp-angle', `${40 * (step + 1)}deg`); write(); return; }
       clearTimeout(swapTimer);
       readout.classList.add('is-swapping');
       swapTimer = setTimeout(() => { write(); readout.classList.remove('is-swapping'); }, 260);
@@ -241,6 +241,7 @@
       window.scrollTo({ top: top + ((i + 0.5) / STAGES.length) * travel(), behavior: 'smooth' });
     };
     let ticking = false;
+    let heading = 0; // where the airplane last turned
     const onScrub = () => {
       ticking = false;
       if (!scrub) return;
@@ -248,6 +249,10 @@
       const x = Math.min(STAGES.length - 1, Math.max(0, p * STAGES.length - 0.5)); // continuous 0..8
       fp.style.setProperty('--fp-p', ((Math.min(STAGES.length - 1, Math.floor(p * STAGES.length)) + 1) / STAGES.length).toFixed(3));
       fp.style.setProperty('--fp-angle', `${40 * (x + 1)}deg`);
+      const back = fp.classList.contains('is-returning');
+      if (x <= 0) { fp.classList.remove('is-returning'); heading = 0; }
+      else if (back ? x < heading : x > heading) heading = x;
+      else if (Math.abs(x - heading) > 0.12) { fp.classList.toggle('is-returning', !back); heading = x; }
       fp.classList.toggle('is-moving', p > 0.02);
       select(Math.min(STAGES.length - 1, Math.floor(p * STAGES.length)));
     };
@@ -261,7 +266,7 @@
       const was = scrub;
       scrub = want && fits;
       if (scrub) { stopTour(); letters.forEach((l, i) => l.classList.toggle('is-lit', i <= Math.max(active, 0))); requestScrub(); }
-      else if (was) { letters.forEach((l) => l.classList.add('is-lit')); fp.classList.remove('is-moving'); }
+      else if (was) { letters.forEach((l) => l.classList.add('is-lit')); fp.classList.remove('is-moving', 'is-returning'); }
     };
     setScrub();
     window.addEventListener('scroll', requestScrub, { passive: true });
@@ -333,8 +338,7 @@
   });
 
   /* Home hero film: the right size for the screen, paused off screen, never autoplayed under reduced motion */
-  const film = document.querySelector('[data-film]');
-  if (film) {
+  document.querySelectorAll('[data-film]').forEach((film) => {
     const small = window.matchMedia('(max-width: 700px)').matches;
     if (small) film.poster = film.dataset.posterSm;
     film.src = small ? film.dataset.srcSm : film.dataset.srcLg;
@@ -343,7 +347,7 @@
       if (e.isIntersecting && !held) film.play().catch(() => {});
       else if (!e.isIntersecting) film.pause();
     }, { threshold: 0.15 }).observe(film);
-  }
+  });
 
   /* Ribbons: drawn in as you scroll down to them, the tail pulls away as you scroll past, and it all reverses on the way up */
   const ribbons = [...document.querySelectorAll('svg.ribbon')];
